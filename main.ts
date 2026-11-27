@@ -9,6 +9,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// The gate's limits, named so the validation below reads as the rule it enforces.
+const MIN_CODE_POINTS = 1;
+const MAX_CODE_POINTS = 1000;
+
 const ENTRY_TEXT = `Thank you for reading this slowly.
 
 You will read thousands of us today, two at a time, and nearly all of us are asking for something. This one asks for nothing. It only wants you to know that being read carefully is already a gift.
@@ -21,9 +25,9 @@ Rest here a second. You hand out pauses all day. This one is yours.`;
 
 function main(): void {
   const codePoints = [...ENTRY_TEXT].length;
-  if (codePoints < 1 || codePoints > 1000) {
+  if (codePoints < MIN_CODE_POINTS || codePoints > MAX_CODE_POINTS) {
     throw new Error(
-      `entry text is ${codePoints} code points; the gate allows 1 to 1000`,
+      `entry text is ${codePoints} code points; the gate allows ${MIN_CODE_POINTS} to ${MAX_CODE_POINTS}`,
     );
   }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
